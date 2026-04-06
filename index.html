@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emoji Encoder & Decoder</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        textarea {
+            width: 80%;
+            height: 100px;
+            margin: 10px;
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #output {
+            font-size: 20px;
+            margin-top: 20px;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 Emoji Encoder & Decoder 🔓</h1>
+
+<textarea id="inputText" placeholder="Enter message here..."></textarea>
+
+<br>
+
+<button onclick="encodeMessage()">Encode to Emojis 😄</button>
+
+<button onclick="decodeMessage()">Decode to Text 🔤</button>
+
+<div id="output"></div>
+
+<script>
+
+const emojiMap = {
+    a:"😀", b:"😁", c:"😂", d:"😃", e:"😄",
+    f:"😅", g:"😆", h:"😉", i:"😊", j:"😋",
+    k:"😎", l:"😍", m:"😘", n:"😗", o:"😙",
+    p:"😚", q:"🙂", r:"🤗", s:"🤩", t:"🤔",
+    u:"🤨", v:"😐", w:"😑", x:"😶", y:"🙄",
+    z:"😏", " ":"⬜"
+};
+
+const reverseMap = {};
+
+for (let key in emojiMap) {
+    reverseMap[emojiMap[key]] = key;
+}
+
+function encodeMessage() {
+
+    let text = document.getElementById("inputText").value.toLowerCase();
+    let result = "";
+
+    for (let char of text) {
+
+        if (emojiMap[char]) {
+            result += emojiMap[char];
+        } 
+        else {
+            result += char;
+        }
+    }
+
+    document.getElementById("output").innerText = result;
+}
+
+function decodeMessage() {
+
+    let text = document.getElementById("inputText").value;
+    let result = "";
+
+    for (let emoji of text) {
+
+        if (reverseMap[emoji]) {
+            result += reverseMap[emoji];
+        } 
+        else {
+            result += emoji;
+        }
+    }
+
+    document.getElementById("output").innerText = result;
+}
+
+</script>
+
+</body>
+</html>
